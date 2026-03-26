@@ -1,0 +1,11 @@
+moviepy==1.0.3
+librosa
+soundfile
+numpy
+opencv-python
+PyYAML
+Flask
+Werkzeug
+proglog
+imageio-ffmpeg
+google-generativeai

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoVlogEditor | Pro Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="top-nav">
+            <h1>AutoVlog<span>Editor</span></h1>
+            <button class="btn-settings" id="open-settings">⚙️ Settings</button>
+        </nav>
+
+        <main>
+            <!-- Settings Modal -->
+            <div id="settings-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Engine Settings</h2>
+                    <label>Gemini API Key</label>
+                    <input type="password" id="api-key-input" value="{{ config.gemini_api_key }}">
+                    <p class="hint">Your key is stored locally in config.yaml</p>
+                    <button class="btn-primary" id="save-settings">Save Config</button>
+                    <button class="btn-secondary" id="close-settings">Close</button>
+                </div>
+            </div>
+
+            <!-- Step 1: Upload -->
+            <section class="upload-section" id="analyze-section">
+                <form id="analyze-form">
+                    <div class="drop-ui" id="drop-zone">
+                        <input type="file" id="video-input" name="video" accept="video/*" hidden>
+                        <span class="icon">🎬</span>
+                        <p>Drop Video to Analyze Segments</p>
+                        <span class="file-info" id="file-info">No file selected</span>
+                    </div>
+                    <div class="config-bar">
+                        <div class="input-group">
+                            <label>Model</label>
+                            <select name="ai_model">
+                                <option value="gemini-2.5-flash-lite" selected>Gemini 2.5 Flash Lite</option>
+                                <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash Lite</option>
+                                <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                            </select>
+                        </div>
+                        <div class="input-group checkbox">
+                            <label><input type="checkbox" name="enable_subtitles" checked> AI Subtitles</label>
+                        </div>
+                        <button type="submit" class="btn-primary" id="analyze-btn">Analyze</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Step 2: Timeline -->
+            <section class="timeline-section hidden" id="timeline-section">
+                <div class="timeline-header">
+                    <h2>Timeline Editor</h2>
+                    <div class="global-actions">
+                        <select id="global-filter">
+                            <option value="">Apply Filter to All...</option>
+                            <option value="none">Original</option>
+                            <option value="chromatic">Chromatic</option>
+                            <option value="glitch">Glitch</option>
+                            <option value="golden_hour">Golden Hour</option>
+                            <option value="cyberpunk">Cyberpunk</option>
+                            <option value="deep_noir">Noir (B&W)</option>
+                            <option value="retro_vhs">Retro VHS</option>
+                            <option value="emerald_lake">Emerald Lake</option>
+                        </select>
+                        <button class="btn-secondary" id="randomize-all">🎲 Total Randomizer</button>
+                        <button class="btn-primary" id="start-render">🎬 Render Video</button>
+                    </div>
+                </div>
+                
+                <div class="timeline-container" id="timeline-list">
+                    <!-- Segments injected here -->
+                </div>
+            </section>
+
+            <!-- Step 3: Progress & Results -->
+            <section class="progress-section hidden" id="progress-container">
+                <div class="status-card">
+                    <div class="loader"></div>
+                    <h3 id="job-status">Processing...</h3>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                </div>
+            </section>
+
+            <section class="result-section hidden" id="result-container">
+                <div class="result-card">
+                    <h2>Export Ready!</h2>
+                    <a href="#" id="download-link" class="btn-download" download>Download Final Edit</a>
+                    <button class="btn-secondary" onclick="location.reload()">Start New</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

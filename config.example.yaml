@@ -1,0 +1,39 @@
+# AI Settings
+gemini_api_key: "YOUR_API_KEY_HERE"
+default_model: "gemini-2.5-flash-lite"
+
+# Silence Detection
+silence_threshold: -35
+min_silence_len: 400
+padding_start: 0.1
+padding_end: 0.2
+
+# Transitions
+transition_duration: 0.15
+flash_intensity: 0.8
+
+# SFX Settings
+sfx_enabled: true
+sfx_volume: 0.4
+sfx_rotation:
+  - "assets/sfx/click.wav"
+  - "assets/sfx/shutter.wav"
+  - "assets/sfx/whoosh.wav"
+
+# Visual Effects
+effects:
+  chromatic_aberration: true
+  exposure_spike: true
+
+# Text Settings
+text_effects:
+  - "fade"
+  - "pop"
+  - "bounce"
+  - "slide_up"
+  - "jitter"
+default_font: "Courier"
+
+# Export Settings
+fps: 30
+bitrate: "8000k"

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Project Specific
+uploads/
+output/
+static/previews/*
+temp_*.wav
+temp_*.mp3
+temp_*.mp4
+config.yaml
+
+# OS
+.DS_Store
+Thumbs.db
